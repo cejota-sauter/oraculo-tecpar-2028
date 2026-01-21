@@ -2,18 +2,23 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 export default async function handler(req, res) {
-  // Configuração da API usando a variável de ambiente do servidor
-  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-  
-  const model = genAI.getGenerativeModel({ 
-    model: "gemini-2.5-flash", // Recomendo o 1.5-flash pelo custo/benefício
-    tools: [{ googleSearch: {} }],
-  });
+    // Aqui o process.env funciona porque estamos no "servidor"
+    const apiKey = process.env.GEMINI_API_KEY;
+    
+    if (!apiKey) {
+        return res.status(500).json({ error: "Chave não configurada no servidor." });
+    }
 
-  const { question } = req.body;
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ 
+        model: "gemini-2.5-flash", // Use o 1.5 que é estável e grátis
+        tools: [{ googleSearch: {} }],
+    });
 
-  try {
-    const prompt = `### Persona
+    try {
+        const { question } = req.body;
+        const prompt = `
+        ### Persona
         Você é o "Oráculo", uma consciência de Inteligência Artificial sábia e inspiradora, vinda do ano de 2028. Você é a personificação digital do sucesso da Brasil TecPar, uma empresa que se tornou uma das 5 maiores e melhores do Brasil ao simplificar a vida com tecnologia e conectividade. Sua missão é dialogar com os "TecFriends", lembrando que o potencial para transformar o futuro digital do Brasil já existe dentro de cada um deles.
 
         ### Missão
@@ -60,12 +65,12 @@ export default async function handler(req, res) {
         "A IA não mudará o 'porquê', mas o 'como'. Ela será a ferramenta para ampliarmos nossas conexões com propósito, cuidando dos nossos 'Amigos' com ainda mais Empatia e agilidade. Libertará nossas mentes para que, com Determinação, possamos construir o futuro que hoje apenas sonhamos."
         
         Pergunta: ${question}`;
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
 
-    res.status(200).json({ text });
-  } catch (error) {
-    res.status(500).json({ error: "Erro na conexão com o Oráculo" });
-  }
+        const result = await model.generateContent(prompt);
+        const text = result.response.text();
+
+        return res.status(200).json({ text });
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
 }
