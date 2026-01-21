@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oráculo: Visão TecPar 2028</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Nova Seção de Abertura com os Logos -->
+    <div id="intro-sequence">
+        <img src="tecpar-logo.png" alt="Logo TecPar">
+        <img src="sauter-logo-white.png" alt="Logo Sauter">
+    </div>
+
+    <!-- Container Principal do Oráculo (começa escondido) -->
+    <div id="oracle-main-container">
+    <img id="avatar" src="avatar.png" alt="Oráculo Vox Conecta">
+    <div id="response-text"></div>
+    
+    <div id="input-group">
+        <input type="text" id="user-question" placeholder="Faça sua pergunta ao futuro...">
+        <button id="ask-button">Consultar</button>
+    </div>
+</div>
+
+    <!-- Ícone Fixo da Sauter -->
+    <img src="sauter-icon.png" alt="Ícone Sauter" id="fixed-sauter-icon">
+
+    <script type="importmap">
+  {
+    "imports": {
+      "@google/generative-ai": "https://esm.run/@google/generative-ai"
+    }
+  }
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
