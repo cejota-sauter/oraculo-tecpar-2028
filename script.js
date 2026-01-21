@@ -1,18 +1,3 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
-// 1. Configuração Inicial
-const API_KEY = process.env.API_KEY;
-const genAI = new GoogleGenerativeAI(API_KEY);
-
-// Usamos gemini-1.5-flash por ser o mais estável para Grounding no momento
-const model = genAI.getGenerativeModel({ 
-    model: "gemini-2.5-flash", 
-    tools: [
-        {
-          googleSearch: {}, 
-        },
-    ],
-});
 
 const avatarImg = document.getElementById("avatar");
 const responseText = document.getElementById("response-text");
